@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Antigravity System Metrics Simulator - Dynamically calculate system resource capacity and dynamic token costs with a fluid mobile-first responsive layout.">
+  <title>Antigravity | System Metrics Dashboard</title>
+  
+  <!-- Preconnect to Google Fonts for optimal loading performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium header layout with mobile navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" id="logoLink" aria-label="Antigravity Metrics Home">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="url(#logoGrad)" />
+          <path d="M7 23V17L12 12L17 17L25 9M25 9H19M25 9V15" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0ea5e9" />
+              <stop offset="1" stop-color="#6366f1" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">Antigravity</span>
+      </a>
+
+      <!-- Hamburger toggle button (min size 44x44px for touch targets) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <!-- Main navigation links -->
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" class="nav-link">Overview</a></li>
+          <li class="nav-item"><a href="#simulator" class="nav-link">Simulator</a></li>
+          <li class="nav-item"><a href="#features" class="nav-link">Architecture</a></li>
+          <li class="nav-item"><a href="#" class="nav-link nav-btn-primary">Deploy Cluster</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Module -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <!-- Premium accent badge -->
+        <span class="hero-badge" id="heroBadge">
+          <span class="badge-dot"></span>
+          System Status: 99.99% Uptime
+        </span>
+        
+        <!-- Scaling Headline utilizing fluid clamp mechanics -->
+        <h1 class="hero-title">Real-time system cluster simulator</h1>
+        
+        <!-- Short, engaging dashboard description -->
+        <p class="hero-description">
+          Optimize, configure, and scale cloud cluster resources dynamically. Instantly evaluate network throughput, computational bandwidth, and token operations using our custom state engine.
+        </p>
+
+        <!-- CTA Action Buttons Flex Row -->
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary" id="ctaPrimary">Configure Nodes</a>
+          <a href="#" class="btn btn-secondary" id="ctaSecondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
+            </svg>
+            System Status
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulator Section (Input-Processing-Output Calculator) -->
+    <section class="simulator-section" id="simulator">
+      <div class="simulator-container">
+        <div class="section-header">
+          <span class="section-tagline">Dynamic Compute Modeling</span>
+          <h2 class="section-title">Model your infrastructure costs</h2>
+          <p class="section-subtitle">Adjust core metrics below to calculate dynamic token workloads and compute limits instantly.</p>
+        </div>
+
+        <div class="simulator-card">
+          <!-- Inputs Column (Flexbox or Grid elements) -->
+          <div class="simulator-inputs">
+            <h3 class="simulator-subheading">1. Configure Inputs</h3>
+            
+            <!-- Input 1: Range Slider for Node Count -->
+            <div class="input-group">
+              <div class="input-label-row">
+                <label for="nodeSlider" class="control-label">Active Cluster Nodes</label>
+                <span class="value-badge"><span id="nodeDisplay">16</span> Nodes</span>
+              </div>
+              <input type="range" id="nodeSlider" class="range-slider" min="1" max="64" value="16" aria-valuemin="1" aria-valuemax="64" aria-valuenow="16">
+              <div class="range-markers">
+                <span>1 Node</span>
+                <span>32 Nodes</span>
+                <span>64 Nodes</span>
+              </div>
+            </div>
+
+            <!-- Input 2: Select Dropdown for Traffic Multiplier Tier -->
+            <div class="input-group">
+              <label for="trafficSelect" class="control-label">Traffic Workload Tier</label>
+              <div class="select-wrapper">
+                <select id="trafficSelect" class="select-dropdown">
+                  <option value="1">Standard Workload (1x Multiplier)</option>
+                  <option value="2">High Traffic Peak (2x Multiplier)</option>
+                  <option value="5">Enterprise Stress-Test (5x Multiplier)</option>
+                  <option value="10">Global DDoS Simulation (10x Multiplier)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs Display Column -->
+          <div class="simulator-outputs">
+            <h3 class="simulator-subheading">2. Live Telemetry Output</h3>
+
+            <div class="metrics-display-grid">
+              <!-- Metric 1: Compute Capacity -->
+              <div class="metric-card">
+                <span class="metric-label">Estimated Compute Power</span>
+                <div class="metric-value-container">
+                  <span class="metric-number" id="computeOutput">64.00</span>
+                  <span class="metric-unit">GHz</span>
+                </div>
+                <div class="metric-bar-outer">
+                  <div class="metric-bar-inner" id="computeBar" style="width: 25%;"></div>
+                </div>
+                <span class="metric-note">Dynamic allocation: 4.0 GHz per active Node.</span>
+              </div>
+
+              <!-- Metric 2: Monthly Token Cost -->
+              <div class="metric-card highlight">
+                <span class="metric-label">Dynamic Monthly Cost</span>
+                <div class="metric-value-container">
+                  <span class="metric-currency">$</span>
+                  <span class="metric-number" id="costOutput">192.00</span>
+                  <span class="metric-unit">USD</span>
+                </div>
+                <div class="metric-bar-outer">
+                  <div class="metric-bar-inner" id="costBar" style="width: 15%;"></div>
+                </div>
+                <span class="metric-note">Base rate $12.00/node/month * Workload Tier.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section - Desktop Grid of exactly 3 cards -->
+    <section class="features-section" id="features">
+      <div class="features-container">
+        <div class="section-header">
+          <span class="section-tagline">Architectural Foundations</span>
+          <h2 class="section-title">Layout & state mechanics</h2>
+        </div>
+        
+        <div class="features-grid">
+          <!-- Card 1: CSS Grid Architecture -->
+          <article class="feature-card" id="featureGrid">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="feature-card-title">CSS Grid Architecture</h3>
+            <p class="feature-card-desc">
+              Organizes structural containers, dashboard dashboards, and 3-card lists into multi-column blueprints on larger displays.
+            </p>
+            <a href="#" class="feature-link" aria-label="Learn more about CSS Grid Architecture">
+              Read docs
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 2: Flexbox Axis Control -->
+          <article class="feature-card" id="featureFlex">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="15" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                <path d="M9 12h6" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="feature-card-title">Flexbox Axis Control</h3>
+            <p class="feature-card-desc">
+              Powers micro-alignments: spacing input controls, keeping icons side-by-side inside buttons, and stacking lists dynamically.
+            </p>
+            <a href="#" class="feature-link" aria-label="Learn more about Flexbox Axis Control">
+              Read docs
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 3: State Mutation Loop -->
+          <article class="feature-card" id="featureClamp">
+            <div class="feature-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-card-title">State Mutation Loop</h3>
+            <p class="feature-card-desc">
+              Handles standard Input-Processing-Output (IPO) updates to intercept input events and mutate DOM targets cleanly.
+            </p>
+            <a href="#" class="feature-link" aria-label="Learn more about State Mutation Loop">
+              Read docs
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Premium footer row -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p class="footer-copy">Made with ❤️ by Ekansh</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
